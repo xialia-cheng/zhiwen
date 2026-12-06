@@ -2077,7 +2077,9 @@ class SettingsManagerTest {
             // contract). A new tunable key forgotten in the reset, or a user-data key
             // wrongly added to it, fails one of the assertions below.
             val excluded = setOf(
-                "is_first_launch", "has_completed_onboarding", "hugging_face_token",
+                "is_first_launch", "has_completed_onboarding",
+                "has_completed_app_tour", "has_dismissed_beginner_checklist",
+                "hugging_face_token",
                 "system_prompt_prefix",
                 "mcp_server_urls", "mcp_servers_json",
                 "disabled_app_functions", "disabled_mcp_tools", "app_function_risk_overrides",
