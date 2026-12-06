@@ -108,7 +108,7 @@
 
     <!-- Beginner setup checklist & More entry -->
     <string name="beginner_checklist_title">Quick-start checklist</string>
-    <string name="beginner_checklist_progress">%1$d of %2$d completed</string>
+    <string name="beginner_checklist_progress" tools:ignore="PluralsCandidate">%1$d of %2$d completed</string>
     <string name="beginner_checklist_replay_tour">Replay interface tour</string>
     <string name="beginner_checklist_dismiss_cd">Dismiss quick-start checklist</string>
     <string name="beginner_checklist_model_title">Configure a model or cloud API key</string>
