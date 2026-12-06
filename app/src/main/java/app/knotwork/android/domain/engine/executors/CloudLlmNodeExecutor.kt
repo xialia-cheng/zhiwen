@@ -301,12 +301,7 @@ class CloudLlmNodeExecutor @Inject constructor(
         send(NodeOutput.Result(NodeExecutionResult(error = reason)))
     }
 
-    /**
-     * Picks the first provider of [AutoProvider.ORDER] for which an API key is configured.
-     *
-     * Returns `null` when none has a key, which the caller surfaces to the user as
-     * "No cloud provider is configured".
-     */
+    /** Builds a Koog prompt separating native `system` instructions from the assembled `user` context. */
     private fun buildRequestPrompt(systemPromptPrefix: String, nodeSystemPrompt: String, inputText: String) =
         prompt("default") {
             val baseSystemPrompt = listOf(systemPromptPrefix, nodeSystemPrompt)
@@ -319,6 +314,12 @@ class CloudLlmNodeExecutor @Inject constructor(
             user(inputText)
         }
 
+    /**
+     * Picks the first provider of [AutoProvider.ORDER] for which an API key is configured.
+     *
+     * Returns `null` when none has a key, which the caller surfaces to the user as
+     * "No cloud provider is configured".
+     */
     private suspend fun autoDetectProvider(): CloudProvider? = AutoProvider.resolve(apiKeyRepository)
 
     private companion object {

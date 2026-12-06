@@ -29,22 +29,6 @@ sealed interface ChatHomeUiState {
     data object Idle : ChatHomeUiState
 
     /**
-     * The surface is busy: the composer morphs to stop.
-     *
-     * @property preparingModel `true` during the transient phase where the user
-     *   sent a message while no LLM model was loaded and the active model is
-     *   being loaded before the send proceeds automatically. The composer then
-     *   shows an honest "loading model" status rather than "generating";
-     *   `false` is the normal case where the assistant is producing tokens.
-     *   Modelled as a flag rather than a separate state so every "busy" guard
-     *   (`is Generating`) covers both phases without a second sealed arm.
-     * @property waitingInQueue `true` while the run is accepted but waiting behind
-     *   another run in the serial queue (a trigger, a share, another chat). Nothing is
-     *   being generated yet and the wait lasts as long as the run ahead, so the surface
-     *   says it is waiting instead of claiming to generate. Same flag shape as
-     *   [preparingModel], for the same reason; Stop still cancels the queued run.
-     */
-    /**
      * Snapshot of the currently executing pipeline node for live progress display.
      *
      * @property stepIndex 1-based step counter emitted by the engine.
@@ -59,6 +43,23 @@ sealed interface ChatHomeUiState {
         val nodeLabel: String,
     )
 
+    /**
+     * The surface is busy: the composer morphs to stop.
+     *
+     * @property preparingModel `true` during the transient phase where the user
+     *   sent a message while no LLM model was loaded and the active model is
+     *   being loaded before the send proceeds automatically. The composer then
+     *   shows an honest "loading model" status rather than "generating";
+     *   `false` is the normal case where the assistant is producing tokens.
+     *   Modelled as a flag rather than a separate state so every "busy" guard
+     *   (`is Generating`) covers both phases without a second sealed arm.
+     * @property waitingInQueue `true` while the run is accepted but waiting behind
+     *   another run in the serial queue (a trigger, a share, another chat). Nothing is
+     *   being generated yet and the wait lasts as long as the run ahead, so the surface
+     *   says it is waiting instead of claiming to generate. Same flag shape as
+     *   [preparingModel], for the same reason; Stop still cancels the queued run.
+     * @property currentStage Active pipeline node snapshot for live step display.
+     */
     data class Generating(
         val preparingModel: Boolean = false,
         val waitingInQueue: Boolean = false,
